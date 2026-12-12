@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>내가 당신을 사랑할 때 보이는 순간들</title>
-  <link rel="manifest" href='data:application/manifest+json,{"name":"내가 당신을 사랑할 때 보이는 순간들","short_name":"사랑의 순간들","start_url":".","display":"standalone","orientation":"portrait","background_color":"#121011","theme_color":"#121011","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27%23121011%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27150%27 fill=%27none%27 stroke=%27%23f4a29e%27 stroke-width=%2720%27/%3E%3Cpath d=%27M256 335 C256 335 180 280 180 225 C180 190 215 175 256 210 C297 175 332 190 332 225 C332 280 256 335 256 335 Z%27 fill=%27%23f6c28b%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"내가 당신을 사랑할 때 보이는 순간들","short_name":"사랑의 순간들","start_url":".","display":"standalone","orientation":"portrait","background_color":"#121011","theme_color":"#121011"}' />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="사랑의 순간들" />
@@ -12,38 +12,43 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      background: #121011; color: #fdf8f6; font-family: -apple-system, sans-serif;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      min-height: 100dvh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); user-select: none;
-    }
-    header { width: 100%; max-width: 480px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    body { background: #121011; color: #fdf8f6; font-family: -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 100dvh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); user-select: none; }
+    header { width: 100%; max-width: 480px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
     .title { font-family: 'Nanum Myeongjo', serif; font-size: 15px; color: #f4a29e; }
     .btn-sm { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fdf8f6; padding: 6px 11px; border-radius: 20px; font-size: 12px; }
     .viewfinder { position: relative; width: calc(100% - 24px); max-width: 440px; aspect-ratio: 3/4; background: #1c181a; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.65); }
     canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rec-badge { position: absolute; top: 14px; left: 14px; background: rgba(20,15,16,0.75); padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; display: none; align-items: center; gap: 6px; color: #ff6b6b; }
+    .rec-badge.on { display: flex; }
+    .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; }
     .flash { position: absolute; inset: 0; background: #fff8f5; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
     .flash.on { opacity: 0.9; transition: none; }
     .overlay { position: absolute; inset: 0; background: rgba(18,16,17,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
     .overlay p { font-size: 14px; color: #b8a9a6; line-height: 1.5; }
     .btn-gold { background: linear-gradient(135deg, #f4a29e, #f6c28b); color: #1a1213; border: none; padding: 11px 22px; border-radius: 24px; font-weight: 600; font-size: 14px; }
-    .controls { width: 100%; max-width: 480px; padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .controls { width: 100%; max-width: 480px; padding: 10px 16px 18px; display: flex; flex-direction: column; gap: 10px; }
     .row { display: flex; gap: 6px; align-items: center; }
     input[type="text"] { flex: 1; min-width: 0; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 8px 11px; color: #fdf8f6; font-family: 'Nanum Myeongjo', serif; font-size: 13px; outline: none; }
     .chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #b8a9a6; padding: 8px 9px; border-radius: 12px; font-size: 11.5px; white-space: nowrap; }
     .chip.on { border-color: #f4a29e; color: #f4a29e; background: rgba(244,162,158,0.14); }
     .filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
-    .f-btn { flex: 0 0 auto; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #b8a9a6; padding: 7px 14px; border-radius: 20px; font-size: 12.5px; }
+    .f-btn { flex: 0 0 auto; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #b8a9a6; padding: 6px 13px; border-radius: 20px; font-size: 12px; }
     .f-btn.on { background: rgba(244,162,158,0.22); border-color: #f4a29e; color: #fdf8f6; font-weight: 600; }
-    .shutter-row { display: flex; align-items: center; justify-content: space-around; padding-top: 2px; }
-    .sub-btn { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fdf8f6; font-size: 18px; }
-    .shutter { width: 70px; height: 70px; border-radius: 50%; background: transparent; border: 3px solid #f4a29e; padding: 4px; }
-    .shutter span { display: block; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, #fff5f3, #f4a29e); }
-    .modal { position: fixed; inset: 0; background: rgba(10,8,9,0.95); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 50; gap: 16px; }
+    .mode-switch { display: flex; justify-content: center; gap: 18px; font-size: 13px; }
+    .mode-btn { background: none; border: none; color: #8c7e7c; padding: 4px 8px; font-weight: 600; }
+    .mode-btn.on { color: #f6c28b; border-bottom: 2px solid #f6c28b; }
+    .shutter-row { display: flex; align-items: center; justify-content: space-around; }
+    .sub-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fdf8f6; font-size: 18px; }
+    .shutter { width: 68px; height: 68px; border-radius: 50%; background: transparent; border: 3px solid #f4a29e; padding: 4px; display: flex; align-items: center; justify-content: center; }
+    .shutter span { display: block; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, #fff5f3, #f4a29e); transition: 0.2s; }
+    .shutter.video span { background: linear-gradient(135deg, #ff8787, #fa5252); }
+    .shutter.recording span { width: 46%; height: 46%; border-radius: 6px; background: #ff4d4d; }
+    .modal { position: fixed; inset: 0; background: rgba(10,8,9,0.96); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 50; gap: 12px; }
     .modal.open { display: flex; }
-    .modal img { max-width: 100%; max-height: 72dvh; border-radius: 14px; }
-    video, input[type="file"] { display: none; }
+    .modal img, .modal video { max-width: 100%; max-height: 66dvh; border-radius: 14px; }
+    .hint { font-size: 12px; color: #b8a9a6; text-align: center; }
+    video#vid, input[type="file"] { display: none; }
   </style>
 </head>
 <body>
@@ -51,28 +56,31 @@
     <div class="title">내가 당신을 사랑할 때 보이는 순간들</div>
     <button class="btn-sm" id="uploadBtn">사진 불러오기</button>
   </header>
-
   <div class="viewfinder">
     <canvas id="cv" width="900" height="1200"></canvas>
+    <div class="rec-badge" id="recBadge"><span class="rec-dot"></span><span id="recTime">00:00</span></div>
     <div class="flash" id="flash"></div>
     <div class="overlay" id="overlay">
       <p>사랑하는 사람의 눈빛과 따뜻한 공기를<br/>필름 감성으로 담아보세요.</p>
       <button class="btn-gold" id="startBtn">카메라 켜기</button>
-      <p style="font-size:12px;opacity:0.7;">* 기존 사진으로 테스트하려면 상단 [사진 불러오기]를 누르세요.</p>
+      <p style="font-size:12px;opacity:0.7;">* 기존 사진 테스트는 상단 [사진 불러오기] 클릭</p>
     </div>
   </div>
-
   <div class="controls">
     <div class="row">
-      <input type="text" id="caption" value="너를 바라보는 모든 순간이 계절이 된다" maxlength="32" placeholder="문구 입력..." />
+      <input type="text" id="caption" value="너를 바라보는 모든 순간이 계절이 된다" maxlength="32" />
       <button class="chip on" id="dateChip">날짜</button>
       <button class="chip on" id="bokehChip">하트 빛</button>
     </div>
-    <div class="filters" id="filterBar">
+    <div class="filters">
       <button class="f-btn on" data-f="love">첫눈에 반한 순간</button>
       <button class="f-btn" data-f="sunset">노을빛 시선</button>
       <button class="f-btn" data-f="star">밤하늘의 반짝임</button>
       <button class="f-btn" data-f="film">오래된 필름 일기</button>
+    </div>
+    <div class="mode-switch">
+      <button class="mode-btn on" id="modePhoto">사진</button>
+      <button class="mode-btn" id="modeVideo">동영상</button>
     </div>
     <div class="shutter-row">
       <button class="sub-btn" id="quoteBtn">✦</button>
@@ -80,20 +88,18 @@
       <button class="sub-btn" id="flipBtn">⇄</button>
     </div>
   </div>
-
   <div class="modal" id="modal">
-    <img id="resultImg" alt="촬영 결과" />
+    <img id="resultImg" style="display:none;" />
+    <video id="resultVid" controls playsinline loop style="display:none;"></video>
+    <p class="hint" id="saveHint"></p>
     <div class="row" style="gap:12px;">
       <button class="btn-sm" style="padding:11px 20px;font-size:14px;" id="closeBtn">다시 찍기</button>
-      <button class="btn-gold" id="saveBtn">앨범에 저장</button>
+      <button class="btn-gold" id="saveBtn">저장 / 공유</button>
     </div>
   </div>
-
   <video id="vid" playsinline autoplay muted></video>
   <input type="file" id="fileIn" accept="image/*" />
-
   <script>
-    // 홈 화면 아이콘 생성
     (() => {
       const c = document.createElement('canvas'); c.width = c.height = 180;
       const x = c.getContext('2d');
@@ -106,7 +112,10 @@
     })();
 
     const vid = document.getElementById('vid'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const shutterBtn = document.getElementById('shutterBtn');
     let stream = null, facing = 'environment', filter = 'love', showDate = true, showBokeh = true, upImg = null, running = false;
+    let mode = 'photo', recorder = null, chunks = [], recTimer = null, recSec = 0, currentBlob = null, currentFileName = '';
+
     const quotes = ["너를 바라보는 모든 순간이 계절이 된다","우리가 함께 걷는 이 길의 온도를 기억해","가장 평범한 오늘이 너로 인해 특별해졌어","셔터를 누르는 찰나에도 너는 빛나고 있어","오래도록 꺼내 보고 싶은 우리의 한 장면"];
     const pts = Array.from({length: 16}, () => ({ x: Math.random()*900, y: Math.random()*1200, s: 12+Math.random()*22, vy: 0.3+Math.random()*0.5, vx: (Math.random()-0.5)*0.4, a: 0.18+Math.random()*0.3, h: Math.random()>0.35 }));
 
@@ -118,7 +127,7 @@
         vid.srcObject = stream; await vid.play();
         document.getElementById('overlay').style.display = 'none';
         if (!running) { running = true; loop(); }
-      } catch { alert('카메라 권한을 허용하거나 https:// 주소로 접속해 주세요.'); }
+      } catch { alert('카메라 권한을 허용해 주세요.'); }
     }
 
     function heart(x, y, s, col, a) {
@@ -172,6 +181,55 @@
       requestAnimationFrame(loop);
     }
 
+    document.getElementById('modePhoto').onclick = () => {
+      if (recorder && recorder.state === 'recording') return;
+      mode = 'photo'; document.getElementById('modePhoto').classList.add('on'); document.getElementById('modeVideo').classList.remove('on'); shutterBtn.classList.remove('video');
+    };
+    document.getElementById('modeVideo').onclick = () => {
+      mode = 'video'; document.getElementById('modeVideo').classList.add('on'); document.getElementById('modePhoto').classList.remove('on'); shutterBtn.classList.add('video');
+    };
+
+    shutterBtn.onclick = () => {
+      if (mode === 'photo') {
+        const fl = document.getElementById('flash'); fl.classList.add('on'); setTimeout(()=>fl.classList.remove('on'), 60);
+        cv.toBlob(blob => {
+          currentBlob = blob; currentFileName = `love_${Date.now()}.jpg`;
+          const img = document.getElementById('resultImg'), v = document.getElementById('resultVid');
+          v.style.display = 'none'; v.pause(); img.src = URL.createObjectURL(blob); img.style.display = 'block';
+          document.getElementById('saveHint').innerText = "아래 [저장 / 공유]를 누르거나 사진을 길게 눌러 저장하세요.";
+          document.getElementById('modal').classList.add('open');
+        }, 'image/jpeg', 0.95);
+      } else {
+        if (!recorder || recorder.state === 'inactive') {
+          const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+          const ext = mime === 'video/mp4' ? 'mp4' : 'webm';
+          chunks = []; recorder = new MediaRecorder(cv.captureStream(30), { mimeType: mime });
+          recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = () => {
+            currentBlob = new Blob(chunks, { type: mime }); currentFileName = `love_${Date.now()}.${ext}`;
+            const img = document.getElementById('resultImg'), v = document.getElementById('resultVid');
+            img.style.display = 'none'; v.src = URL.createObjectURL(currentBlob); v.style.display = 'block'; v.play();
+            document.getElementById('saveHint').innerText = "아래 [저장 / 공유]를 누른 뒤 '비디오 저장'을 선택하세요.";
+            document.getElementById('modal').classList.add('open');
+          };
+          recorder.start(); shutterBtn.classList.add('recording'); recSec = 0;
+          document.getElementById('recTime').innerText = '00:00'; document.getElementById('recBadge').classList.add('on');
+          recTimer = setInterval(() => { recSec++; document.getElementById('recTime').innerText = `${String(Math.floor(recSec/60)).padStart(2,'0')}:${String(recSec%60).padStart(2,'0')}`; }, 1000);
+        } else {
+          recorder.stop(); shutterBtn.classList.remove('recording'); clearInterval(recTimer); document.getElementById('recBadge').classList.remove('on');
+        }
+      }
+    };
+
+    document.getElementById('saveBtn').onclick = async () => {
+      if (!currentBlob) return;
+      const file = new File([currentBlob], currentFileName, { type: currentBlob.type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: '사랑의 순간들' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const a = document.createElement('a'); a.download = currentFileName; a.href = URL.createObjectURL(currentBlob); a.click();
+    };
+
     document.getElementById('startBtn').onclick = startCam;
     document.getElementById('flipBtn').onclick = () => { facing = facing==='environment'?'user':'environment'; startCam(); };
     document.querySelectorAll('.f-btn').forEach(b => b.onclick = () => { document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('on')); b.classList.add('on'); filter = b.dataset.f; });
@@ -184,13 +242,7 @@
       const img = new Image(); img.onload = () => { upImg = img; document.getElementById('overlay').style.display = 'none'; if (!running) { running = true; loop(); } };
       img.src = URL.createObjectURL(f);
     };
-    document.getElementById('shutterBtn').onclick = () => {
-      const fl = document.getElementById('flash'); fl.classList.add('on'); setTimeout(()=>fl.classList.remove('on'), 60);
-      document.getElementById('resultImg').src = cv.toDataURL('image/jpeg', 0.95);
-      document.getElementById('modal').classList.add('open');
-    };
-    document.getElementById('closeBtn').onclick = () => document.getElementById('modal').classList.remove('open');
-    document.getElementById('saveBtn').onclick = () => { const a = document.createElement('a'); a.download = `love_${Date.now()}.jpg`; a.href = document.getElementById('resultImg').src; a.click(); };
+    document.getElementById('closeBtn').onclick = () => { document.getElementById('resultVid').pause(); document.getElementById('modal').classList.remove('open'); };
   </script>
 </body>
 </html>
